@@ -7,6 +7,13 @@
 /知识分享文档/
 /scripts/
 
+# 随手记录草稿（整理确认后再决定是否发布）
+/temp/
+
+# 本地笔记软件配置与工作记忆（不随网站发布）
+/.obsidian/
+/.workbuddy/
+
 # 系统文件
 .DS_Store
 Thumbs.db

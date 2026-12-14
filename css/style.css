@@ -68,8 +68,9 @@ body::after {
 a { color: inherit; }
 
 /* ---------- 布局容器 ---------- */
-.container { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-.wrap { max-width: 1100px; margin: 0 auto; padding: 0 26px; }
+/* 全站统一：正文、页眉、页脚共用同一宽度与内边距，
+   保证首页与所有子页面的左右边界完全对齐 */
+.container, .wrap { max-width: 1100px; margin: 0 auto; padding: 0 26px; }
 
 /* ---------- 页头（全站统一） ---------- */
 .site-header {
@@ -78,9 +79,8 @@ a { color: inherit; }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-/* 页头必须用全宽容器：部分页面误用了 760px 的 .container，
-   加上明暗主题按钮后导航被挤换行（"工具箱"换行），此处强制与首页 .wrap 同宽 */
-.site-header .container { max-width: 1100px; padding: 0 26px; }
+/* 页头通栏：logo 贴视口左缘，导航贴右缘；全站 7 页一致 */
+.site-header .wrap { max-width: none; }
 .site-header .container,
 .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; }
 .logo {
@@ -579,7 +579,7 @@ html.darkroom::after {
 .cs-foot a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
 
 /* ---------- 工作台（DIY 项目墙） ---------- */
-.pj-main { max-width: 1080px; }
+/* .pj-main 继承 .container 的 1100px，不再单独收窄 */
 .pj-sub { color: var(--muted); font-size: 14px; margin: 10px 0 6px; }
 .pj-sub b { color: var(--ink); font-weight: 400; }
 .pj-stats { font-size: 12px; color: var(--muted); letter-spacing: 1px; margin: 12px 0 18px; }

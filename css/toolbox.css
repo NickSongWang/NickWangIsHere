@@ -5,20 +5,21 @@
    暗房红灯模式由全局光罩自动覆盖，无需额外适配
    ============================================================ */
 
-/* 工作区高度 = 视口 - 页头 62px */
+/* 全屏应用式布局：页头 62px，工作区占满视口剩余高度。
+   工具箱是独立工具界面，不套用全站 1100px 正文容器与页脚。 */
 .toolbox {
+  position: relative;
   height: calc(100vh - 62px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-/* 舞台（占满剩余空间） */
+/* 舞台（占满工作区全部高度：dock 悬浮其上，不占布局空间） */
 .tb-stage { flex: 1; position: relative; overflow: hidden; min-height: 0; }
 
 /* 启动器层：工具卡片铺满舞台 */
 .tb-launcher { position: absolute; inset: 0; padding: 26px; overflow: auto; }
-.tb-tip { font-size: 12px; color: var(--muted); letter-spacing: 1px; margin: 2px 2px 18px; }
 .tb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; padding-bottom: 8px; }
 .tb-card {
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
@@ -54,29 +55,43 @@
 .tb-win .bar .x:hover { color: #e07a5f; border-color: rgba(224,122,95,.5); background: rgba(224,122,95,.12); }
 .tb-win .body { flex: 1; overflow: auto; padding: 32px 26px 40px; }
 
-/* 任务栏 */
+/* 标签栏：仿浏览器标签页，位于工作区顶部，横向一条不占多少高度。
+   已打开工具显示为可切换的标签，未打开时给出极简提示。 */
 .tb-dock {
-  flex-shrink: 0; display: flex; gap: 10px; margin: 14px 22px 16px; padding: 12px 14px;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-  min-height: 62px; flex-wrap: wrap;
+  flex-shrink: 0; display: flex; align-items: flex-end; gap: 4px;
+  height: 40px; padding: 0 14px; overflow-x: auto; scrollbar-width: none;
+  background: var(--panel); border-bottom: 1px solid var(--line);
 }
-.tb-dock .cap { width: 100%; font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-bottom: 2px; }
+.tb-dock::-webkit-scrollbar { display: none; }
+.tb-dock .cap { display: none; }
 .tb-dock .dock-item {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
-  min-width: 62px; padding: 8px 10px; border-radius: 10px; border: 1px solid transparent;
-  background: transparent; color: var(--muted); cursor: pointer; transition: all .15s;
-  font-family: var(--sans);
+  position: relative; display: flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 14px; border-radius: 8px 8px 0 0;
+  border: 1px solid transparent; border-bottom: none;
+  color: var(--muted); cursor: pointer; transition: all .15s;
+  font-family: var(--sans); white-space: nowrap; background: transparent;
 }
 .tb-dock .dock-item:hover { background: rgba(212,162,78,.08); color: var(--txt); }
-.tb-dock .dock-item .ic { font-size: 18px; }
-.tb-dock .dock-item .nm { font-size: 11px; }
-.tb-dock .dock-item .st { position: absolute; top: 5px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: transparent; }
-.tb-dock .dock-item.open { color: var(--txt); }
+.tb-dock .dock-item .ic { font-size: 14px; }
+.tb-dock .dock-item .nm { font-size: 11.5px; }
+.tb-dock .dock-item .st { display: none; }
+.tb-dock .dock-item.open { color: var(--txt); background: var(--bg); border-color: var(--line); }
 .tb-dock .dock-item.open .ic { color: var(--accent); }
-.tb-dock .dock-item.open.active .st { background: var(--accent); }
+.tb-dock .dock-item.open.active { border-top: 2px solid var(--accent); }
 .tb-dock .dock-item.min .ic { color: #5DCAA5; }
-.tb-dock .dock-item.min .st { background: #5DCAA5; opacity: .7; }
-.tb-dock .dock-empty { font-size: 12px; color: var(--muted); align-self: center; }
+/* 首页标签：常驻最左，与工具标签分隔 */
+.tb-dock .dock-home { border-right: 1px solid var(--line); border-radius: 8px 0 0 0; }
+.tb-dock .dock-home .ic { font-size: 16px; }
+.tb-dock .dock-home:hover { background: rgba(212,162,78,.12); }
+.tb-dock .dock-home.active { border-top: 2px solid var(--accent); color: var(--txt); background: var(--bg); }
+/* 标签关闭叉号：hover 变红，明确可点 */
+.tb-dock .dock-close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; margin-left: 2px; border-radius: 4px;
+  font-size: 14px; line-height: 1; color: var(--muted); transition: all .15s;
+}
+.tb-dock .dock-close:hover { background: rgba(224,122,95,.18); color: #e07a5f; }
+.tb-dock .dock-empty { display: flex; align-items: center; height: 30px; font-size: 11px; color: var(--muted); white-space: nowrap; padding: 0 10px; }
 
 /* ============================================================
    dB 换算器（工具内容）
@@ -117,8 +132,28 @@
 }
 .db-ref input:focus { outline: none; border-color: var(--accent); }
 
+/* ============================================================
+   新增工具通用样式（欧姆 / 分压 / LED / 色环）
+   ============================================================ */
+.db-sec select {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--txt); padding: 9px 10px; font-size: 14px; font-family: var(--sans);
+  transition: border-color .15s; min-width: 0;
+}
+.db-sec select:focus { outline: none; border-color: var(--accent); }
+
+.ring-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ring-row select { width: 88px; }
+.ring-out {
+  font-family: var(--serif); font-size: 18px; color: var(--ink);
+  padding: 8px 16px; border: 1px dashed var(--accent); border-radius: 8px; margin-left: 6px;
+}
+.ring-out.big { display: inline-block; margin-top: 14px; font-size: 17px; letter-spacing: 2px; }
+
 @media (max-width: 640px) {
   .tb-launcher { padding: 16px; }
   .tb-win .body { padding: 20px 16px 28px; }
-  .tb-dock { margin: 10px 12px 12px; }
+  .tb-dock { height: 38px; padding: 0 8px; }
+  .ring-row { gap: 6px; }
+  .ring-row select { flex: 1; min-width: 56px; }
 }

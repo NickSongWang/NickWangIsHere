@@ -107,6 +107,9 @@ window.NW = (function () {
    * 返回 Promise<[{ path, title, date, tags, summary, cover }]>，按日期倒序。
    */
   function collectPosts(dir) {
+    // 本地预览直读 md 文件：新增内容无需先生成索引即可看到，
+    // 便于编辑阶段即时预览；线上仍读预生成索引，避免 GitHub API 限流。
+    if (isLocal) return collectPostsLive(dir);
     return loadIndex()
       .then(function (index) {
         if (index && index[dir] && index[dir].length) return index[dir];
