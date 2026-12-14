@@ -31,21 +31,21 @@ tags: [电路, 模拟电路, 回转器, Gyrator, 学习笔记]
 
 ![图1](img01.png)
 
-$v\_1 = r \cdot i\_2$
+$v_1 = r \cdot i_2$
 
-$v\_2 = -r \cdot i\_1$
+$v_2 = -r \cdot i_1$
 
 这个方程将一个端口的电压与另一个端口的电流联系了起来。正是这种“电压⇌电流”的关系，带来了一个电路特性：**阻抗反转**。
 
 如果在回转器的端口2接入一个阻抗Z2，那么从端口1看进去的输入阻抗Z1就变成了：
 
-$Z\_1 = \frac{v\_1}{i\_1} = \frac{r \cdot i\_2}{\frac{v\_2}{-r}} = \frac{r^2}{Z\_2}$
+$Z_1 = \frac{v_1}{i_1} = \frac{r \cdot i_2}{\frac{v_2}{-r}} = \frac{r^2}{Z_2}$
 
 如果接入的阻抗Z2是一个电容元件C，那么上述的输入阻抗就可以写作：
 
-$Z\_C = \frac{1}{j \omega C}$
+$Z_C = \frac{1}{j \omega C}$
 
-$Z\_1 = \frac{r^2}{Z\_2} = r^2 j \omega C$
+$Z_1 = \frac{r^2}{Z_2} = r^2 j \omega C$
 
 这样一来，阻抗就具有了电感的特性，也就是说，回转器把一个电容变成了一个感值为$r^2 C$的“电感”。
 
@@ -68,7 +68,7 @@ $Z\_1 = \frac{r^2}{Z\_2} = r^2 j \omega C$
 
 1953年，林维尔（J. G. Linvill）在它的论文 **《Transistor Negative-Impedance Converters》** 中，提出了**负阻抗变换器(NIC)**，实现了：
 
-$Z\_{in} = -k \cdot Z\_L$
+$Z_{in} = -k \cdot Z_L$
 
 我找到了另一篇文章详细的讲解了NIC电路的推导，文章较长，我还没咋完全看懂，这里贴上链接供大家参考：
 
@@ -85,41 +85,41 @@ $Z\_{in} = -k \cdot Z\_L$
 
 ![图2](img02.png)
 
-阻抗公式推导如下（NIC1）： 设运放同相、反相输入端和输出端的电压分别为 $V\_+, V\_-, V\_o$由虚短：$V\_- = V\_+ = V\_{in}$流过 $R\_2$ 的电流：
+阻抗公式推导如下（NIC1）： 设运放同相、反相输入端和输出端的电压分别为 $V_+, V_-, V_o$由虚短：$V_- = V_+ = V_{in}$流过 $R_2$ 的电流：
 
-$I\_{2} = \frac{V\_{in} - V\_o}{R\_2}$
+$I_{2} = \frac{V_{in} - V_o}{R_2}$
 
-流过$R\_3$的电流：
+流过$R_3$的电流：
 
-$I\_{3} = \frac{V\_{o} - V\_{in}}{R\_3}$
+$I_{3} = \frac{V_{o} - V_{in}}{R_3}$
 
-流过$R\_0$的电流：
+流过$R_0$的电流：
 
-$I\_0 = \frac{V\_{in}}{R\_0}$
+$I_0 = \frac{V_{in}}{R_0}$
 
 由虚断（流入反相端的电流为0）：
 
-$I\_0 = I\_3 \quad \Rightarrow \quad \frac{V\_{in}}{R\_0} = \frac{V\_{o} - V\_{in}}{R\_3} \quad \Rightarrow \quad V\_o = V\_{in} (1+ \frac{R\_3}{R\_0})$
+$I_0 = I_3 \quad \Rightarrow \quad \frac{V_{in}}{R_0} = \frac{V_{o} - V_{in}}{R_3} \quad \Rightarrow \quad V_o = V_{in} (1+ \frac{R_3}{R_0})$
 
 同理：
 
-$I\_{in} = I\_{2} = \frac{V\_{in} - V\_o}{R\_2}$
+$I_{in} = I_{2} = \frac{V_{in} - V_o}{R_2}$
 
-带入$V\_o$，得
+带入$V_o$，得
 
-$I\_{in} = -\frac{R\_3}{R\_0 R\_2} V\_{in}$
+$I_{in} = -\frac{R_3}{R_0 R_2} V_{in}$
 
 因此从输入端看到的阻抗为：
 
-$Z\_{in1} = \frac{V\_{in}}{I\_{in}} = -\frac{R\_0 R\_2}{R\_3}$
+$Z_{in1} = \frac{V_{in}}{I_{in}} = -\frac{R_0 R_2}{R_3}$
 
-若将R2看作负载阻抗$Z\_L$，则：
+若将R2看作负载阻抗$Z_L$，则：
 
-$Z\_{in1} = -\frac{R\_0}{R\_3}  \cdot Z\_L = -k\cdot Z\_L$
+$Z_{in1} = -\frac{R_0}{R_3}  \cdot Z_L = -k\cdot Z_L$
 
 NIC2的阻抗公式推导同理，结果如下，推导过程在此不做赘述。
 
-$Z\_{in2} = -\frac{R\_4 R\_6}{R\_5}$
+$Z_{in2} = -\frac{R_4 R_6}{R_5}$
 
 值得注意的是，上面这两种电路的接法相当于同时将输出正反馈和负反馈回到运放的输入，因此想要这个**电路稳定是需要条件的**。比较直观的理解如下： 对于NIC1电路，我们叫他**短路稳定型**，即输入源需要是低阻抗（甚至是短路到地）的，这样运放正反馈到同相输入端的电压基本被拉到地，因此负反馈一路占主导作用，此时电路才能形成稳定的负反馈。 同理对于NIC2电路，叫做**开路稳定型**。即输入源要是高阻抗（甚至是开路）。此时输出端的变化能全部通过R4负反馈到反相输入端，电路形成稳定的负反馈。
 
@@ -135,9 +135,9 @@ GIC是安东尼乌（A. Antoniou）与1969年提出的一种电路，如下图�
 
 其阻抗公式为
 
-$Z\_{in} = \dfrac{Z\_1 Z\_3 Z\_5}{Z\_2 Z\_4}$
+$Z_{in} = \dfrac{Z_1 Z_3 Z_5}{Z_2 Z_4}$
 
-通过选择不同元件组合，电路可“变出”多种阻抗特性。显然这个电路已经具备了将电容“变成”电感的能力：只要将$Z\_2$或者$Z\_4$设置为电容，则电路总体的输入阻抗就会呈现出电感的特性。
+通过选择不同元件组合，电路可“变出”多种阻抗特性。显然这个电路已经具备了将电容“变成”电感的能力：只要将$Z_2$或者$Z_4$设置为电容，则电路总体的输入阻抗就会呈现出电感的特性。
 
 这个电路是一个通用的电路，既可以用来模拟电感，也可以用作FDNR（频变负阻）。（FDNR频变负阻在实际电路中的一个重要应用也是用电阻电容来模拟电感元件的特性，从而制作无电感的高阶滤波器）
 
@@ -155,23 +155,23 @@ $Z\_{in} = \dfrac{Z\_1 Z\_3 Z\_5}{Z\_2 Z\_4}$
 
 ![图6](img06.png)
 
-$I\_{in}=I\_1 + I\_2$
+$I_{in}=I_1 + I_2$
 
-$I\_1 = \frac{V\_{in}-V\_-}{Z\_1}$
+$I_1 = \frac{V_{in}-V_-}{Z_1}$
 
-$I\_2 = \frac{V\_{in}-V\_+}{Z\_2}$
+$I_2 = \frac{V_{in}-V_+}{Z_2}$
 
-$I\_3 = I\_2 = \frac{V\_+}{Z\_3}$
+$I_3 = I_2 = \frac{V_+}{Z_3}$
 
-$V\_1 = V\_- = V\_+ = I\_2 \cdot Z\_3 = \frac{V\_{in}-V\_+}{Z\_2} \cdot Z\_3 \quad \Rightarrow \quad (1+\frac{Z\_3}{Z\_2}) \cdot V\_1 = \frac{Z\_3}{Z\_2} \cdot V\_{in}$
+$V_1 = V_- = V_+ = I_2 \cdot Z_3 = \frac{V_{in}-V_+}{Z_2} \cdot Z_3 \quad \Rightarrow \quad (1+\frac{Z_3}{Z_2}) \cdot V_1 = \frac{Z_3}{Z_2} \cdot V_{in}$
 
-$\quad \Rightarrow \quad V\_1 = \frac{Z\_3}{Z\_2 + Z\_3} \cdot V\_{in}$
+$\quad \Rightarrow \quad V_1 = \frac{Z_3}{Z_2 + Z_3} \cdot V_{in}$
 
-$I\_{in} = I\_1 + I\_2 = \frac{V\_{in}-V\_-}{Z\_1} + \frac{V\_{in}-V\_+}{Z\_2} = (V\_{in} - V\_1)(\frac{1}{Z\_1}+\frac{1}{Z\_2})$
+$I_{in} = I_1 + I_2 = \frac{V_{in}-V_-}{Z_1} + \frac{V_{in}-V_+}{Z_2} = (V_{in} - V_1)(\frac{1}{Z_1}+\frac{1}{Z_2})$
 
-带入$V\_1$，化简得，
+带入$V_1$，化简得，
 
-$Z\_{in} = \frac{V\_{in}}{I\_{in}} = \frac{Z\_1Z\_2+Z\_1Z\_3}{Z\_1+Z\_2} = (Z\_2+Z\_3)\parallel(Z\_1+\frac{Z\_1Z\_3}{Z\_2})$
+$Z_{in} = \frac{V_{in}}{I_{in}} = \frac{Z_1Z_2+Z_1Z_3}{Z_1+Z_2} = (Z_2+Z_3)\parallel(Z_1+\frac{Z_1Z_3}{Z_2})$
 
 也就是说，上述电路等效为：
 
@@ -179,11 +179,11 @@ $Z\_{in} = \frac{V\_{in}}{I\_{in}} = \frac{Z\_1Z\_2+Z\_1Z\_3}{Z\_1+Z\_2} =�
 
 其中，
 
-$Z' = \frac{Z\_1Z\_3}{Z\_2}$
+$Z' = \frac{Z_1Z_3}{Z_2}$
 
-显然，如果取$Z\_2$为电容，那么$Z'$表现出的特性就相当于一个电感。 因此最开始那个电路，等效于下图，其中等效电感为
+显然，如果取$Z_2$为电容，那么$Z'$表现出的特性就相当于一个电感。 因此最开始那个电路，等效于下图，其中等效电感为
 
-$Z\_L = \frac{R\_L R}{Z\_C} \quad \Rightarrow \quad j\omega L = \frac{R\_L R}{\frac{1}{j \omega C}} = j\omega C R\_L R \quad \Rightarrow \quad L=C R\_L R$
+$Z_L = \frac{R_L R}{Z_C} \quad \Rightarrow \quad j\omega L = \frac{R_L R}{\frac{1}{j \omega C}} = j\omega C R_L R \quad \Rightarrow \quad L=C R_L R$
 
 ![图8](img08.png)
 
@@ -193,7 +193,7 @@ $Z\_L = \frac{R\_L R}{Z\_C} \quad \Rightarrow \quad j\omega L = \frac{
 
 如图中上半部分为运放构成的模拟电感电路，带入上述公式分析，可以计算得到等效电感为：
 
-$L=C R\_L R = 100\*100n\*100k =1$
+$L=C R_L R = 100\*100n\*100k =1$
 
 从仿真结果来看，两个电路确实是等效的。
 
@@ -207,7 +207,7 @@ $L=C R\_L R = 100\*100n\*100k =1$
 
 上图右侧所示的有源电感电路，经公式推导得到的等效阻抗公式为：
 
-$Z\_in = R\_1+R\_2+\frac{R\_1 R\_2}{Z\_{C\_1}} = R\_1+R\_2+j\omega R\_1R\_2C\_1$
+$Z_in = R_1+R_2+\frac{R_1 R_2}{Z_{C_1}} = R_1+R_2+j\omega R_1R_2C_1$
 
 详细推导过程与上述回转器的推导类似，这里不做赘述。可见右侧的电路可以等效为电阻串联电感。下图的仿真结果证实了这个等效。
 
@@ -223,15 +223,15 @@ $Z\_in = R\_1+R\_2+\frac{R\_1 R\_2}{Z\_{C\_1}} = R\_1+R\_2+j\omega R\_1R\_
 
 前面的GIC电路中有5个阻抗元件Z1~Z5，我们可以任意将其替换成电阻、电容或电感，来组合出“新元件”。 例如将Z2（或者Z4）设定为电容，其他为电阻，则
 
-$Z\_{in} = \frac{Z\_1 Z\_3 Z\_5}{Z\_2 Z\_4} = \frac{R\_1 R\_3 R\_5 \cdot j\omega C}{R\_4} = j \omega L$
+$Z_{in} = \frac{Z_1 Z_3 Z_5}{Z_2 Z_4} = \frac{R_1 R_3 R_5 \cdot j\omega C}{R_4} = j \omega L$
 
-$L = \frac{R\_1 R\_3 R\_5  C}{R\_4}$
+$L = \frac{R_1 R_3 R_5  C}{R_4}$
 
 如果Z1和Z5为电容，其他为电阻，则有
 
-$Z\_{in} = \frac{Z\_1 Z\_3 Z\_5}{Z\_2 Z\_4} = \frac{(\frac{1}{j\omega C\_1})R\_3 (\frac{1}{j\omega C\_5})}{R\_2R\_4} = -\frac{1}{\omega^2 D}$
+$Z_{in} = \frac{Z_1 Z_3 Z_5}{Z_2 Z_4} = \frac{(\frac{1}{j\omega C_1})R_3 (\frac{1}{j\omega C_5})}{R_2R_4} = -\frac{1}{\omega^2 D}$
 
-$D = \frac{C\_1C\_5R\_2R\_4}{R\_3}$
+$D = \frac{C_1C_5R_2R_4}{R_3}$
 
 这个$D$元件就是一个频变负阻抗元件。它的阻抗与
 

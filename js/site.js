@@ -22,6 +22,17 @@
     });
   }
 
+  // 回到顶部：文章页右下角手绘箭头，滚动超过一屏淡入，点击平滑回顶
+  var toTop = document.getElementById('backToTop');
+  if (toTop) {
+    function updateToTop() { toTop.classList.toggle('show', window.scrollY > window.innerHeight * 0.6); }
+    window.addEventListener('scroll', updateToTop, { passive: true });
+    updateToTop();
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   // 入场动画：进入视口时点亮；不支持 IntersectionObserver 的环境直接显示
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
